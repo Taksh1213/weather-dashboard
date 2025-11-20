@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Dashboard wrapper ---------- */
+.dashboard-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* ---------------- Clouds ---------------- */
+.clouds-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 200%;
+  height: 200px;
+  background: url('https://i.ibb.co/2k9bM9b/clouds.png') repeat-x;
+  background-size: contain;
+  animation: moveClouds 60s linear infinite;
+  z-index: 0;
+}
+@keyframes moveClouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---------------- Rain ---------------- */
+.rain-container { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+.raindrop { position:absolute; bottom:100%; width:2px; height:15vh; background:rgba(255,255,255,0.6); animation:rain 0.8s linear infinite; opacity:0.4; border-radius:1px; }
+@keyframes rain { 0% { transform:translateY(0); } 100% { transform:translateY(120vh); } }
+
+/* ---------------- Lightning ---------------- */
+.lightning-flash { position:absolute; inset:0; background:rgba(255,255,255,0.8); mix-blend-mode:overlay; animation:lightning 6s infinite; pointer-events:none; }
+@keyframes lightning { 0%,90%,100%{opacity:0;} 92%{opacity:0.8;} 94%{opacity:0;} 96%{opacity:0.7;} 98%{opacity:0;} }
+
+/* ---------------- Stars ---------------- */
+.stars { position:absolute; inset:0; background:transparent url("https://i.ibb.co/Ph8fD91/stars-bg.png") repeat; background-size:contain; animation:twinkle 10s infinite; opacity:0.3; pointer-events:none; z-index:1; }
+@keyframes twinkle { 0%,100%{opacity:0.3;} 50%{opacity:0.6;} }
+
+/* ---------------- Snow ---------------- */
+.snow-effect::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('https://i.ibb.co/9yW0x7Q/snow.png');
+  background-size: cover;
+  background-repeat: repeat;
+  animation: snowFall 15s linear infinite;
+  opacity: 0.3;
+  z-index: 0;
+}
+@keyframes snowFall { 0% { transform: translateY(-100px); } 100% { transform: translateY(100%); } }
+
+/* ---------------- Fog ---------------- */
+.fog-effect::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://i.ibb.co/7tN9v0b/fog.png') repeat-x;
+  background-size: cover;
+  opacity: 0.4;
+  animation: fogMove 60s linear infinite;
+  z-index: 0;
+}
+@keyframes fogMove { 0% { transform: translateX(0); } 100% { transform: translateX(100px); } }
